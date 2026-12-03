@@ -45,17 +45,37 @@ tabs.forEach((tab, index) => {
 
 
 const conversations = {
-  speaking: {
-    question: 'I get stuck on Describe Image.',
-    paragraphs: ["Let's make it simpler. Start with the main trend, then choose two details that support it.", "You don't need to describe everything. Aim for a clear answer you can deliver naturally.", 'What part usually slows you down?']
+  "speaking": {
+    "question": "What should I improve before I try again?",
+    "paragraphs": [
+      "Your score is only part of the story. Let's look at what needs attention before your next attempt.",
+      "Share a voice recording and tell me the task. We can work on the feedback that matters for that response.",
+      "Already practised Describe Image on APEUni? Share the result for a more specific critique."
+    ]
   },
-  writing: {
-    question: 'How do I make my essay stronger?',
-    paragraphs: ["Start with the question. What exactly are you being asked to argue?", 'Make your position clear, then give each body paragraph one main point. Explain why it matters and support it with a relevant example.', 'Send your essay when you are ready, and we can look at the argument together.']
+  "writing": {
+    "question": "Is good grammar enough for a higher score?",
+    "paragraphs": [
+      "Good grammar matters, but your ideas need to answer the question, develop clearly and follow a logical structure.",
+      "It's not just what you write. It's how well you develop and communicate your ideas.",
+      "Type your essay or send a photo of your handwritten work. We can look at what needs attention and how to make it stronger."
+    ]
   },
-  team: {
-    question: 'What can you help our team with?',
-    paragraphs: ['Think of me as an extra pair of hands in your SmartLabs chat.', 'I can help capture leads and tasks, set reminders, draft documents and create posters. Authorised admins can also manage LMS enrollments.', 'What is taking up most of your time today?']
+  "roadmap": {
+    "question": "I practise a lot. Why am I not improving?",
+    "paragraphs": [
+      "That can be frustrating. More practice is not always more purposeful practice.",
+      "Share your Pearson score report and subskill profile with Leo. We can identify performance gaps and prioritise the areas that need attention.",
+      "Then we can build a focused study roadmap. Don't just spend more time practising. Give each session a clear purpose."
+    ]
+  },
+  "team": {
+    "question": "What can you help our team with?",
+    "paragraphs": [
+      "I can help the SmartLabs team capture leads and tasks, set reminders, and draft documents and posters.",
+      "Authorised admins can also manage LMS enrollments.",
+      "What is taking up most of your time today?"
+    ]
   }
 };
 let conversationTimer;
@@ -293,7 +313,7 @@ function scheduleBlink(delay){
     scheduleBlink(3000+Math.random()*3500);
   },delay===undefined?3000+Math.random()*3500:delay);
 }
-const greetings=['Hey! What are we working on today?','Big goals? I am listening.','A little practice. A little progress.','Hello there. Ready when you are.'];
+const greetings=["Every mistake has a lesson. Let's find yours.","Your next attempt can have a clearer purpose.","You bring the effort. I'll help you find direction.","Let's understand what went wrong, then work on what's next."];
 let greetingIndex=0;
 leoCharacter.addEventListener('click',()=>{
   clearTimeout(greetingTimer);clearTimeout(reactionTimer);
@@ -408,10 +428,10 @@ document.addEventListener('visibilitychange',syncBrandAnimation);
 syncBrandAnimation();
 // Face expressions are real vector eye changes, not whole-image substitutions.
 const facePresets={
- happy:{left:'M492 441 Q526 369 589 423',right:'M708 391 Q742 319 805 373',message:'A little practice. A little progress.'},
- curious:{left:'M493 426 Q535 369 587 416',right:'M711 380 Q758 365 802 364',message:'Good question. Let us look a little closer.'},
- thinking:{left:'M496 418 Q542 408 584 401',right:'M714 367 Q760 357 799 350',message:'Let me think that through with you.'},
- celebrate:{left:'M490 438 Q527 355 590 420',right:'M706 388 Q743 305 807 370',message:'Small steps deserve a little celebration.'}
+ happy:{left:'M492 441 Q526 369 589 423',right:'M708 391 Q742 319 805 373',message:'Every mistake has a lesson. Leo helps you find it.'},
+ curious:{left:'M493 426 Q535 369 587 416',right:'M711 380 Q758 365 802 364',message:'Your score report has answers. Let us look closer.'},
+ thinking:{left:'M496 418 Q542 408 584 401',right:'M714 367 Q760 357 799 350',message:'Stop practising everything. Start improving what matters.'},
+ celebrate:{left:'M490 438 Q527 355 590 420',right:'M706 388 Q743 305 807 370',message:'Every purposeful practice session is a step worth taking.'}
 };
 function setLeoMood(mood,announce=true){
  const preset=facePresets[mood];if(!preset)return;
@@ -440,7 +460,7 @@ if(matchMedia('(pointer:fine)').matches){
 }
 // Occasional short prompts, paused out of view and while the welcome screen is open.
 let idleBubbleTimer;
-const idlePrompts=['Ready for a little progress?','Big dreams start with small questions.','Try an expression. I have a few.'];
+const idlePrompts=['Ready to make your next attempt count?','Every mistake has a lesson. Leo helps you find it.','Your effort deserves a clear direction.'];
 let idlePromptIndex=0;
 function scheduleIdleBubble(){
  clearTimeout(idleBubbleTimer);
@@ -543,7 +563,7 @@ const companionFaces={
  thinking:['M23 32l14-2','M47 32l14-2'],
  celebrate:['M22 36q8-17 16 0','M46 36q8-17 16 0']
 };
-const chapterMessages=['Ready for a little progress?','Curious about what we can do together?','Choose an example. Let us work through it.','Your next chapter starts with hello.','Four sides. One familiar friend.'];
+const chapterMessages=["You bring the effort. Let's give it direction.",'Know what went wrong. Learn how to make it better.','Your score is only part of the story.',"Let's make every practice session count.",'Every mistake has a lesson.'];
 let companionBubbleTimer;
 function updateCompanion(mood,message,showMessage=true){
  const paths=companionFaces[mood]||companionFaces.happy;
@@ -622,8 +642,8 @@ function renderAssembly(phase,active){
  });
  stage.style.setProperty('--assembly-joined',String(state.joined));
  $('.studio-art').style.setProperty('--assembly-progress',String(state.progress));
- const titles=['Your practice partner.','A curious little mind.','Small wins. Big energy.','Always a friendly hello.'];
- const descriptions=['Ready to explain, one clear step at a time.','A thoughtful next step starts with a good question.','Every bit of practice deserves a little celebration.','Your next PTE chapter starts with a conversation.'];
+ const titles=['Understand what went wrong.','Improve what matters most.','Make every attempt count.','Your effort deserves support.'];
+ const descriptions=['Personalised correction gives your next attempt a clearer purpose.','Turn your score report into a focused study roadmap.','Build on what you learn, one purposeful practice session at a time.','Meet Leo, your AI PTE Academic trainer, created by SmartLabs.'];
  if(stage.dataset.assemblyIndex!==String(state.index)){
   stage.dataset.assemblyIndex=String(state.index);
   $('.pose-counter').textContent=`POSE 0${state.index+1} / 04`;
