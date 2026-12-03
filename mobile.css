@@ -1,0 +1,173 @@
+/* iPhone / touch layout. Native page scrolling is the animation driver. */
+.studio-sticky{display:contents}
+.deck-enabled .deck{height:900vh;height:900svh}
+.deck-enabled .deck-viewport{height:100vh;height:100svh}
+.mobile-layout{--mobile-top:calc(72px + env(safe-area-inset-top,0px));--mobile-bottom:calc(66px + env(safe-area-inset-bottom,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:var(--mobile-top)}
+.mobile-layout body{width:100%;max-width:100%;overflow-x:hidden;touch-action:auto}
+.mobile-layout .header{height:var(--mobile-top);padding:env(safe-area-inset-top,0px) max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px));gap:15px;background:#fffffff5;border-bottom:1px solid #15171b0b;box-sizing:border-box;pointer-events:auto}
+.mobile-layout .header .logo{width:118px;height:49px;flex:0 0 118px}
+.mobile-layout .header nav{display:flex;flex:1;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;gap:17px;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:0 3px}
+.mobile-layout .header nav::-webkit-scrollbar{display:none}
+.mobile-layout .header nav a{display:block!important;flex-shrink:0;min-height:44px;line-height:44px;padding:0;font-size:11px}
+.mobile-layout .header-access{display:none}
+.mobile-layout .screen-chrome,.mobile-layout .motion-field{display:none}
+.mobile-layout.deck-enabled .deck{height:auto;padding-top:var(--mobile-top);padding-bottom:var(--mobile-bottom);overflow:visible}
+.mobile-layout.deck-enabled .deck-viewport{position:static;top:auto;height:auto;min-height:0;overflow:visible;isolation:auto}
+.mobile-layout.deck-enabled .page{position:relative;inset:auto;display:flex;flex-direction:column;gap:24px;height:auto;min-height:0;width:100%;max-width:100%;padding:45px max(22px,env(safe-area-inset-right,0px)) 45px max(22px,env(safe-area-inset-left,0px));margin:0;visibility:visible;pointer-events:auto;opacity:1;background:#fff;border-bottom:1px solid #15171b0c;contain:none;overflow:visible;transform:none;filter:none;scroll-margin-top:var(--mobile-top)}
+.mobile-layout.deck-enabled .page .half{position:relative;width:100%;height:auto;min-height:0;max-height:none;overflow:visible;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;flex-shrink:0;padding:0;opacity:1!important;filter:none!important;transform:none;will-change:auto;transition:none}
+.mobile-layout .page .half>*{flex-shrink:0}
+.mobile-layout.deck-enabled .page .half.mobile-reveal{transition:transform .85s cubic-bezier(.16,1,.3,1);transform:translate3d(-26px,0,0)}
+.mobile-layout.deck-enabled .page .half.from-right.mobile-reveal{transform:translate3d(26px,0,0)}
+.mobile-layout.deck-enabled .page .half.mobile-reveal.is-revealed{transform:translate3d(0,0,0)}
+.mobile-layout .half h1,.mobile-layout .half h2{width:100%;padding:.08em .09em .12em;margin-inline:-.09em;line-height:1.14;letter-spacing:-.045em;overflow:visible;overflow-wrap:normal}
+.mobile-layout .intro-half h1{font-size:clamp(38px,10.2vw,62px);margin-top:20px}
+.mobile-layout .half h2,.mobile-layout .demo-half h2,.mobile-layout .connect-half h2{font-size:clamp(33px,8.6vw,53px);margin-top:18px}
+.mobile-layout .section-label,.mobile-layout .intro-half .section-label{font-size:10px;letter-spacing:.6px;line-height:1.8;max-width:100%;white-space:normal}
+.mobile-layout .half>p,.mobile-layout .intro-half>p,.mobile-layout .learning-half>p,.mobile-layout .demo-half>p,.mobile-layout .connect-half>p{font-size:14px;line-height:1.85;color:#424d5e;margin:17px 0;max-width:540px}
+.mobile-layout .text-ready .page.active .animated-word,.text-ready.mobile-layout .page.active .animated-word,.text-ready.mobile-layout .page.active .half>p,.text-ready.mobile-layout .page.active .section-label,.text-ready.mobile-layout .page.active .chapter-card,.text-ready.mobile-layout .page.active .role-buttons,.text-ready.mobile-layout .page.active .demo-prompts,.text-ready.mobile-layout .page.active .half>.button,.text-ready.mobile-layout .page.active .home-capabilities{animation:none!important;opacity:1!important}
+.mobile-layout .animated-word{transform:none!important;filter:none!important;opacity:1!important}
+.mobile-layout .home-capabilities{gap:7px;margin:1px 0 20px;max-width:none}
+.mobile-layout .home-capabilities>span{font-size:11px;padding:7px 10px}
+.mobile-layout .button,.mobile-layout .intro-half .button,.mobile-layout .connect-half .button{font-size:12px;line-height:1.6;min-height:46px;padding:12px 18px;gap:20px;border-radius:21px}
+.mobile-layout .half-foot{display:block!important;font-size:9px;line-height:1.8;margin-top:18px;max-width:100%}
+.mobile-layout.deck-enabled .page .art-half{height:clamp(340px,100vw,470px);min-height:340px;max-height:none;align-items:center;justify-content:center;overflow:hidden!important;margin-top:0}
+.mobile-layout .art-half .leo-character{width:min(100%,450px);height:auto;max-width:450px;max-height:none;aspect-ratio:1;translate:0 -10px;touch-action:pan-y pinch-zoom}
+.mobile-layout .art-half:before{inset:10% 8% 15%;border-radius:45% 48% 15% 48%;transform:rotate(-7deg)}
+.mobile-layout .art-half .background-word{font-size:46px;top:5px;left:8px;letter-spacing:-2px;pointer-events:none}
+.mobile-layout .satellite-one{font-size:32px;top:21%;left:2%}
+.mobile-layout .satellite-two{font-size:36px;top:10%;right:4%}
+.mobile-layout .satellite-three{height:42px;width:42px;font-size:19px;bottom:22%;right:2%}
+.mobile-layout .art-half .art-caption{bottom:70px!important;max-width:92%;white-space:normal;text-align:center;padding:7px 12px}
+.mobile-layout .art-caption .mono{font-size:8px!important;line-height:1.6;letter-spacing:0}
+.mobile-layout .leo-interaction-hint{bottom:47px;font-size:8px;line-height:1.6}
+.mobile-layout .leo-mood-picker{bottom:0;gap:2px;padding:4px;max-width:100%}
+.mobile-layout .leo-mood-picker button{font-size:11px;min-height:40px;padding:8px 10px;touch-action:manipulation}
+.mobile-layout .leo-greeting{top:10px;right:5px;max-width:190px;font-size:11px;padding:11px 14px}
+.mobile-layout .role-buttons{display:flex;gap:10px;flex-wrap:wrap;margin:0}
+.mobile-layout .role-buttons button{min-height:44px;font-size:12px;padding:10px 13px}
+.mobile-layout .panel-index{font-size:110px;top:-28px;right:0}
+.mobile-layout .feature-half>[role=tabpanel]{width:100%}
+.mobile-layout .chapter-card{padding:20px 22px;margin:12px 0;border-radius:26px;box-shadow:0 4px 18px #235be805}
+.mobile-layout .chapter-card:first-child{margin-top:0}
+.mobile-layout .chapter-card h3{font-size:27px;line-height:1.3;margin:9px 0}
+.mobile-layout .chapter-card p{font-size:13px;line-height:1.85;max-width:none}
+.mobile-layout .card-number{font-size:9px;line-height:1.8}
+.mobile-layout .mini-wave{display:flex;height:25px}
+.mobile-layout .demo-prompts{gap:9px;width:100%;max-width:none;margin-top:0}
+.mobile-layout .demo-prompts button{min-height:44px;font-size:12px;line-height:1.6;padding:11px 14px;border-radius:17px}
+.mobile-layout .practice-launch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;max-width:none}
+.mobile-layout .practice-launch>button,.mobile-layout .practice-launch>#view-real-feedback{min-height:44px;padding:10px 12px;font-size:11px;line-height:1.6;border-radius:17px}
+.mobile-layout .practice-launch>.mono{display:block;font-size:8px;line-height:1.8}
+.mobile-layout.deck-enabled .page .chat-half{align-items:center;padding-top:6px}
+.mobile-layout .chat-half .iphone-preview{width:min(340px,calc(100vw - 48px));height:560px;min-height:470px;max-height:none;max-width:340px;border:7px solid #17191e;border-radius:42px;flex-shrink:0;display:flex;box-shadow:0 0 0 1px #66717d,0 0 0 2px #d9dee3,0 16px 30px #17233d12}
+.mobile-layout .iphone-preview .phone-status{height:35px;min-height:35px;padding:0 16px;font-size:10px}
+.mobile-layout .phone-island{width:75px;height:20px;top:4px;transform:translateX(-50%);translate:0}
+.mobile-layout .phone-island:after{height:5px;width:5px;top:6px;right:7px}
+.mobile-layout .phone-system-icons{transform:scale(.9);transform-origin:right center;scale:1}
+.mobile-layout .iphone-preview .chat-window-top{min-height:48px;padding:5px 11px 8px;gap:7px}
+.mobile-layout .whatsapp-back{font-size:31px}
+.mobile-layout .iphone-preview .chat-avatar{height:30px;width:30px}
+.mobile-layout .iphone-preview .chat-window-top b{font-size:12px}
+.mobile-layout .iphone-preview .chat-window-top div>span{font-size:9px}
+.mobile-layout .whatsapp-call-icons{gap:11px}
+.mobile-layout .whatsapp-call-icons svg{height:16px;width:16px}
+.mobile-layout .iphone-preview .chat-thread{flex:1;min-height:0;padding:13px 11px;gap:12px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y pinch-zoom;overscroll-behavior-y:contain}
+.mobile-layout .iphone-preview .demo-user,.mobile-layout .iphone-preview .demo-response{font-size:11px;line-height:1.85}
+.mobile-layout .iphone-preview .demo-user{padding:10px 12px}
+.mobile-layout .iphone-preview .demo-response>div{padding:11px 12px}
+.mobile-layout .iphone-preview .chat-date{font-size:7px;padding:5px 7px;letter-spacing:.3px}
+.mobile-layout .iphone-preview .chat-window-bottom{min-height:46px;padding:8px 10px;gap:8px}
+.mobile-layout .whatsapp-input{font-size:9px;padding:7px 9px}
+.mobile-layout .whatsapp-plus{font-size:24px}
+.mobile-layout .whatsapp-mic svg{height:18px;width:16px}
+.mobile-layout .phone-home{height:18px;min-height:18px}
+.mobile-layout .phone-home>i{height:4px;width:88px}
+.mobile-layout .iphone-preview .practice-demo,.mobile-layout .iphone-preview .real-feedback-demo{padding:14px;flex:1;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y pinch-zoom;overscroll-behavior-y:contain}
+.mobile-layout .iphone-preview .practice-header>.mono{font-size:8px;line-height:1.7;letter-spacing:.4px}
+.mobile-layout .iphone-preview .practice-header button{height:34px;width:34px;flex-shrink:0;font-size:19px}
+.mobile-layout .iphone-preview .practice-question{font-size:23px;line-height:1.3}
+.mobile-layout .iphone-preview .practice-demo blockquote{font-size:11px;line-height:1.8;padding:11px 13px}
+.mobile-layout .iphone-preview .practice-feedback{padding:13px;margin-top:13px;border-radius:18px}
+.mobile-layout .iphone-preview .practice-feedback h4{font-size:23px;line-height:1.3}
+.mobile-layout .iphone-preview .practice-feedback p{font-size:12px;line-height:1.8}
+.mobile-layout .iphone-preview .practice-actions button{min-height:40px;font-size:11px;padding:9px 13px}
+.mobile-layout .iphone-preview .practice-demo>small,.mobile-layout .iphone-preview .real-feedback-demo>small{font-size:9px;line-height:1.8}
+.mobile-layout .iphone-preview .real-feedback-tabs{gap:7px}
+.mobile-layout .iphone-preview .real-feedback-tabs button{min-height:40px;font-size:11px;padding:9px 12px}
+.mobile-layout .iphone-preview .score-criteria{grid-template-columns:1fr 1fr;font-size:9px;line-height:1.8;gap:8px 12px}
+.mobile-layout .iphone-preview .real-score>strong{font-size:43px}
+.mobile-layout .iphone-preview .real-score>div{font-size:12px}
+.mobile-layout .iphone-preview .real-score>div>span{font-size:10px;line-height:1.6}
+.mobile-layout .iphone-preview .actual-quote p{font-size:12px;line-height:1.85}
+.mobile-layout .actual-quote>.mono{font-size:8px;letter-spacing:.5px}
+.mobile-layout .iphone-preview.showing-practice .chat-thread,.mobile-layout .iphone-preview.showing-practice .chat-window-bottom,.mobile-layout .iphone-preview.showing-real-feedback .chat-thread,.mobile-layout .iphone-preview.showing-real-feedback .chat-window-bottom{display:none}
+.mobile-layout .connect-half .access-explainer{font-size:12px;line-height:1.8;margin-top:13px}
+.mobile-layout .clarity-half h3{font-size:31px;line-height:1.3;margin:10px 0 20px}
+.mobile-layout .faq-list{padding:6px 19px;border-radius:28px}
+.mobile-layout .faq-list summary{font-size:13px;line-height:1.8;min-height:30px;align-items:center}
+.mobile-layout .faq-list details{padding:15px 0}
+.mobile-layout .faq-list details p{font-size:12px;line-height:1.85;margin-top:12px}
+.mobile-layout .clarity-signature{font-size:9px;line-height:1.8}
+/* Only the final showcase pins a screen, with its own real document scroll range. */
+.mobile-layout.deck-enabled .page.studio-page{display:block;height:calc(var(--mobile-vh,1vh) * 500);min-height:0;padding:0 20px;margin:0;border:0;overflow:visible;position:relative}
+.mobile-layout .studio-sticky{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:9px;position:sticky;top:var(--mobile-top);height:calc(var(--mobile-vh,1vh) * 100 - var(--mobile-top) - var(--mobile-bottom));min-height:0;padding:13px 0 4px;overflow:visible}
+.mobile-layout.deck-enabled .studio-sticky>.half{height:auto;max-height:none;min-height:0;overflow:visible;padding:0;transform:none!important;transition:none;opacity:1!important}
+.mobile-layout .studio-copy .section-label{font-size:8px;line-height:1.7}
+.mobile-layout .studio-copy h2{font-size:30px;line-height:1.08;padding:0;margin:8px 0 12px;letter-spacing:-.04em}
+.mobile-layout .studio-copy>p,.mobile-layout .studio-copy>.studio-contact{display:none}
+.mobile-layout .assembly-picker{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 10px;max-width:none}
+.mobile-layout .assembly-picker button{padding:6px 3px;min-height:44px;border-radius:13px;align-items:center;justify-content:center;flex-direction:column;gap:1px;font-size:9px;line-height:1.3;touch-action:manipulation}
+.mobile-layout .assembly-picker button>.mono{font-size:7px;line-height:1.4}
+.mobile-layout .assembly-caption{min-height:0;padding-left:10px;margin:0}
+.mobile-layout .pose-counter,.mobile-layout .pose-description{display:none}
+.mobile-layout .pose-name{font-size:21px;line-height:1.3;margin:0}
+.mobile-layout.deck-enabled .studio-sticky>.studio-art{height:100%;min-height:0;align-items:center;justify-content:center;overflow:hidden;padding:0}
+.mobile-layout .assembly-stage{height:var(--mobile-assembly-size,230px);width:var(--mobile-assembly-size,230px);max-height:none;max-width:100%;aspect-ratio:1;flex:0 0 auto;overflow:hidden;touch-action:pan-y pinch-zoom}
+.mobile-layout .assembly-instruction{font-size:7px;letter-spacing:.6px;line-height:1.7;min-height:15px;white-space:normal;text-align:center;gap:6px;justify-content:center;max-width:100%}
+.mobile-layout .assembly-timeline{width:110px;margin-top:7px}
+.mobile-layout .assembly-end-note{font-size:11px;line-height:1.5;margin-top:6px;max-width:100%;text-align:center}
+.mobile-layout .assembly-direction{font-size:14px}
+.mobile-layout .assembly-piece{will-change:auto}
+.mobile-layout .assembly-pose.is-current .assembly-piece{will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.mobile-layout.deck-enabled .deck-controls{height:var(--mobile-bottom);min-height:var(--mobile-bottom);bottom:0;left:0;right:0;padding:6px max(16px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:6px!important;background:#fffffff5;border-top:1px solid #15171b10;z-index:65}
+.mobile-layout .chapter-status{font-size:8px;line-height:1.6;max-width:95px;min-width:0;flex:1;letter-spacing:.2px;color:#425b80}
+.mobile-layout .chapter-dots{gap:0;flex-shrink:0}
+.mobile-layout .chapter-dots a{width:23px;height:44px;border-radius:0;border:0}
+.mobile-layout .chapter-dots a[aria-current]{background:none;border:0}
+.mobile-layout .chapter-dots a:before{width:6px;height:6px;box-shadow:none}
+.mobile-layout .chapter-dots a[aria-current]:before{box-shadow:0 0 0 5px #235be80d}
+.mobile-layout .chapter-arrows{gap:7px;flex-shrink:0}
+.mobile-layout .chapter-arrows button{height:42px;width:42px;font-size:20px;border-radius:50%;touch-action:manipulation}
+.mobile-layout .scroll-note{display:none}
+.mobile-layout .welcome-screen[open]{height:calc(var(--mobile-vh,1vh) * 100);height:100dvh;min-height:0;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(16px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+.mobile-layout .welcome-content{max-height:100%;max-width:100%;overflow-y:auto;padding:10px}
+.mobile-layout .welcome-character{width:200px;height:200px;margin:10px auto 0}
+.mobile-layout .welcome-content h2{font-size:43px;line-height:1.2;margin:6px 0 13px}
+.mobile-layout .welcome-content p{font-size:12px;line-height:1.8}
+.mobile-layout .welcome-kicker,.mobile-layout .welcome-status{font-size:9px;line-height:1.8}
+.mobile-layout .welcome-track{margin-top:20px}
+.mobile-layout .welcome-skip{min-height:44px;font-size:12px;padding:11px 17px;margin-top:13px;touch-action:manipulation}
+.mobile-layout .welcome-curtain{transition-duration:.7s}
+.mobile-layout .welcome-character,.mobile-layout .leo-character{animation-name:mobileLeoFloat;animation-duration:6s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.mobile-layout .leo-character.hello{animation:mobileLeoHello .9s ease-in-out}
+.mobile-layout .satellite{animation:mobileSatellite 7s ease-in-out infinite}
+.mobile-layout .blink-cover.fallback-blink{animation:mobileBlink .22s ease-in-out}
+.mobile-layout .page.active .chapter-card:before,.mobile-layout .page.active .chat-window:before,.mobile-layout .page.active .faq-list:before{background:linear-gradient(90deg,#235be866,transparent 35%,#dc334266 70%,transparent);background-size:300% 100%;animation:mobileEdgeSweep 8s linear infinite}
+@keyframes mobileLeoFloat{0%,100%{transform:translate3d(0,-3px,0) rotate(-.8deg)}50%{transform:translate3d(0,-12px,0) rotate(.8deg)}}
+@keyframes mobileLeoHello{0%,100%{transform:translate3d(0,-3px,0) rotate(0)}30%{transform:translate3d(0,-16px,0) rotate(-4deg)}65%{transform:translate3d(0,-9px,0) rotate(3deg)}}
+@keyframes mobileSatellite{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+@keyframes mobileBlink{0%,100%{opacity:0}30%,65%{opacity:1}}
+@keyframes mobileEdgeSweep{from{background-position:0% 50%}to{background-position:300% 50%}}
+@media(orientation:landscape){.mobile-layout .studio-sticky{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-rows:minmax(0,1fr);gap:18px;padding-top:8px}.mobile-layout .studio-copy h2{font-size:27px;margin:7px 0 10px}.mobile-layout .assembly-picker{gap:4px;margin-bottom:8px}.mobile-layout .assembly-picker button{font-size:8px;min-height:40px}.mobile-layout .pose-name{font-size:19px}.mobile-layout.deck-enabled .studio-sticky>.studio-copy{overflow-y:auto;-webkit-overflow-scrolling:touch}.mobile-layout .welcome-content{display:grid;grid-template-columns:160px minmax(0,1fr);align-items:center;column-gap:22px;max-width:620px}.mobile-layout .welcome-character{grid-column:1;grid-row:1/7;width:160px;height:160px;margin:0}.mobile-layout .welcome-kicker,.mobile-layout .welcome-content h2,.mobile-layout .welcome-content p,.mobile-layout .welcome-track,.mobile-layout .welcome-status,.mobile-layout .welcome-skip{grid-column:2}.mobile-layout .welcome-content h2{font-size:34px}.mobile-layout .welcome-track{margin-top:12px}.mobile-layout .welcome-skip{margin-top:8px}.mobile-layout .welcome-petal{font-size:36px;right:-3px}}
+@media(max-width:359px){.mobile-layout .header .logo{width:103px;flex-basis:103px}.mobile-layout .header{gap:11px;padding-inline:14px}.mobile-layout .header nav{gap:14px}.mobile-layout .header nav a{font-size:10px}.mobile-layout.deck-enabled .page{padding-inline:18px}.mobile-layout .intro-half h1{font-size:36px}.mobile-layout .leo-mood-picker button{padding-inline:8px;font-size:10px}.mobile-layout .chapter-status{max-width:76px;font-size:7px}.mobile-layout .chapter-dots a{width:20px}.mobile-layout .chapter-arrows button{height:38px;width:38px}.mobile-layout .chapter-arrows{gap:5px}.mobile-layout .studio-copy h2{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.mobile-layout .page .half.mobile-reveal,.mobile-layout .page .half.from-right.mobile-reveal{transform:none!important;transition:none!important}.mobile-layout .leo-character,.mobile-layout .welcome-character,.mobile-layout .satellite,.mobile-layout .page.active .chapter-card:before,.mobile-layout .page.active .chat-window:before,.mobile-layout .page.active .faq-list:before{animation:none!important}.mobile-layout .gaze-tracking,.mobile-layout .leo-rig{transform:none!important}.mobile-layout .welcome-curtain{transition:none!important}}
+@media(max-width:900px){html:not(.deck-enabled) .page{display:flex;flex-direction:column;height:auto;min-height:0;padding:100px 22px 35px;gap:28px}html:not(.deck-enabled) .page .half{max-height:none;overflow:visible}html:not(.deck-enabled) .assembly-stage{width:min(85vw,400px);height:min(85vw,400px)}}
+.mobile-layout .leo-character[data-mood="celebrate"]:not(.hello){animation:mobileLeoCelebrate 1.1s ease-in-out}
+@keyframes mobileLeoCelebrate{0%,100%{transform:translate3d(0,-3px,0) rotate(0)}25%{transform:translate3d(0,-19px,0) rotate(-5deg)}50%{transform:translate3d(0,-8px,0) rotate(4deg)}75%{transform:translate3d(0,-14px,0) rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){.mobile-layout .leo-character[data-mood="celebrate"]:not(.hello){animation:none!important}}
+/* Keep Safari's sticky container attached to the document, not an overflowed body. */
+html.mobile-layout{overflow-x:hidden}
+.mobile-layout body{overflow-x:visible}
+@supports(overflow:clip){html.mobile-layout{overflow-x:clip}}
+@supports(-webkit-mask-composite:xor){.mobile-layout .page.active .chapter-card:before,.mobile-layout .page.active .faq-list:before{display:block}}
+.mobile-layout.deck-enabled .page.studio-page{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}

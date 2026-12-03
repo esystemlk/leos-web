@@ -19,3 +19,13 @@ Open `index.html` in a browser, or serve this folder with any static web server.
 `index.html`, `style.css`, `script.js`, and `assets/` are the complete static website. No build step or API secrets are required.
 
 The examples are demonstrations. Live Leo access is arranged privately through SmartLabs after purchase.
+
+## Mobile behaviour
+
+Phones use native document scrolling and left/right panel reveals. The final Leo showcase has a dedicated sticky scroll range for the four assembly animations. Touch users can tap Leo to trigger his gaze and greeting. Safe areas, orientation changes and older Safari media-query APIs are supported.
+
+The `mobile.css` file must be deployed beside `style.css`.
+
+## Regression checks
+
+Run `node tests/mobile-regression.cjs`. These are DOM/geometry regression checks, not a physical iPhone browser test.
